@@ -19,7 +19,7 @@ if (toggle && nav) {
 // Scroll reveal (elements are tagged here so the page still works without JS)
 const revealSelectors = [
   '.about-copy > *', '.section-head > *', '.service', '.banner-text .wrap > *', '.pillar',
-  '.product-card', '.product-cta', '.contact-grid > div', '.contact-card',
+  '.product-card', '.product-cta', '.partner-group', '.contact-grid > div', '.contact-card',
 ];
 const revealEls = document.querySelectorAll(revealSelectors.join(','));
 revealEls.forEach(el => el.classList.add('reveal'));

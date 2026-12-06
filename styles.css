@@ -274,3 +274,28 @@ address { font-style: normal; }
   .hero-copy > *, .hero-chip, .js .reveal { opacity: 1; transform: none; }
   .banner img { transform: none; }
 }
+
+/* Partners */
+.partner-group + .partner-group { margin-top: 48px; }
+.partner-group h3 { font-size: 15px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--ink); }
+.partner-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.partner-grid li {
+  position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 112px; padding: 20px; background: #fff;
+  font-size: clamp(18px, 1.8vw, 24px); font-weight: 500; letter-spacing: -.02em; color: var(--ink);
+  transition: background .35s var(--ease), color .35s var(--ease);
+}
+.partner-grid li::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.partner-grid li:hover { background: var(--orange-soft); color: #c95f00; }
+.partner-grid li:hover::after { transform: scaleX(1); }
+@media (max-width: 760px) { .partner-grid { grid-template-columns: repeat(2, 1fr); } .partner-grid li { min-height: 88px; } }
+.partner-grid li img { width: auto; max-width: 70%; max-height: 52px; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .4s var(--ease), opacity .4s var(--ease), transform .4s var(--ease); }
+.partner-grid li:hover img { filter: none; opacity: 1; transform: scale(1.05); }
+.partner-grid li.name { color: var(--muted); }
+.partner-grid li.name:hover { color: #c95f00; }
+/* Partner logos in full color */
+.partner-grid li img { filter: none; opacity: 1; }
+.partner-grid li:hover img { transform: scale(1.06); }
+.partner-grid li.with-text { gap: 14px; }
+.partner-grid li.with-text img { max-height: 46px; }
+.partner-grid li.with-text span { font-size: 30px; font-weight: 500; letter-spacing: -.02em; color: #00529c; }
