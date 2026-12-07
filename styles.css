@@ -74,7 +74,7 @@ address { font-style: normal; }
 .header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); transition: transform .45s var(--ease); }
 .header.is-hidden { transform: translateY(-100%); }
 .topbar { height: 76px; display: flex; align-items: center; gap: 40px; }
-.logo img { width: 128px; }
+.logo img { width: 124px; }
 .nav { display: flex; gap: 32px; margin-left: auto; font-size: 15px; }
 .nav a { position: relative; color: var(--text); padding: 6px 0; transition: color .2s; }
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
