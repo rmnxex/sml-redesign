@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rmnxex.github.io/sml-redesign/sitemap.xml

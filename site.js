@@ -20,12 +20,13 @@ if (toggle && nav) {
 const revealSelectors = [
   '.about-copy > *', '.section-head > *', '.service', '.banner-text .wrap > *', '.pillar',
   '.product-card', '.product-cta', '.partner-group', '.contact-grid > div', '.contact-card',
+  '.article-card', '.prose > *', '.article-aside',
 ];
 const revealEls = document.querySelectorAll(revealSelectors.join(','));
 revealEls.forEach(el => el.classList.add('reveal'));
 
 // Stagger siblings that enter together (rows, pillars, columns)
-document.querySelectorAll('.about-copy, .section-head, .service-grid, .banner-text .wrap, .pillars, .product-cols, .contact-grid, .contact-page').forEach(group => {
+document.querySelectorAll('.about-copy, .section-head, .service-grid, .banner-text .wrap, .pillars, .product-cols, .contact-grid, .contact-page, .article-grid').forEach(group => {
   [...group.children].forEach((child, i) => child.style.setProperty('--d', `${i * 0.09}s`));
 });
 
@@ -73,3 +74,17 @@ onScroll();
 
 // Footer year
 document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+// Article table of contents: highlight the section being read
+const tocLinks = [...document.querySelectorAll('.toc a')];
+if (tocLinks.length && 'IntersectionObserver' in window) {
+  const byId = new Map(tocLinks.map(a => [a.getAttribute('href').slice(1), a]));
+  const tocIo = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      tocLinks.forEach(a => a.classList.remove('is-active'));
+      byId.get(entry.target.id)?.classList.add('is-active');
+    }
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  byId.forEach((_, id) => { const h = document.getElementById(id); if (h) tocIo.observe(h); });
+}
