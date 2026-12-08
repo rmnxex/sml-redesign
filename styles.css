@@ -366,3 +366,8 @@ address { font-style: normal; }
 @media (max-width: 680px) { .article-grid, .more-articles .article-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .article-cover { padding: 0 0 16px 16px; } }
 @media (prefers-reduced-motion: reduce) { .article-cover img { transform: none; } }
+
+/* Footer-only dark band (contact and article pages) */
+.contact.contact-slim { padding-top: 0; }
+.contact.contact-slim .footer { margin-top: 0; }
+.contact-slim .footer-inner { border-top: 0; }
